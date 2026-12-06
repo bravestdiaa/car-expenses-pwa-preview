@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مصاريف العربيات | لادا ولوجان</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Cairo', 'sans-serif'] } } } }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen antialiased selection:bg-slate-200">
+
+    <div class="max-w-lg mx-auto px-3.5 sm:px-4 py-4 sm:py-6 flex flex-col min-h-screen">
+
+        <!-- ==================== 1. الشاشة الرئيسية ==================== -->
+        <div id="landingView" class="flex-1 flex flex-col">
+            <header class="mb-4">
+                <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0 flex-1">
+                        <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">مصاريف العربيات</h1>
+                        <div class="flex items-center gap-2">
+                            <p class="min-w-0 flex-1 text-xs sm:text-sm text-slate-500 leading-snug">كل مصاريف اللادا واللوجان في مكان واحد</p>
+                            <button id="installAppBtn" type="button" class="hidden shrink-0 whitespace-nowrap text-[11px] font-semibold leading-none px-2 py-1 rounded-lg transition-colors bg-[#f5ecd7] text-[#7c4a1e] border border-[#e6d8b8] hover:bg-[#efe4c4]">ثبّت التطبيق</button>
+                        </div>
+                    </div>
+                    <button id="clearAllBtn" type="button" class="hidden text-xs font-semibold text-slate-400 hover:text-rose-600 transition-colors px-3 py-2 rounded-xl hover:bg-rose-50 flex items-center gap-1.5" title="مسح جميع العمليات">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                        <span>مسح السجل</span>
+                    </button>
+                </div>
+
+                <div id="iosInstallHint" class="hidden mt-3 flex items-start gap-2 bg-slate-100 text-slate-600 text-xs leading-relaxed rounded-xl px-3 py-2">
+                    <p class="flex-1">للتثبيت: دوس على زرار المشاركة وبعدين «إضافة إلى الشاشة الرئيسية»</p>
+                    <button id="iosInstallHintDismiss" type="button" class="shrink-0 text-slate-400 hover:text-slate-700 font-bold px-1" aria-label="إخفاء">إخفاء</button>
+                </div>
+
+                <div id="dataToolsRow" class="mt-3 grid grid-cols-3 gap-2" aria-label="النسخ الاحتياطي والتصدير">
+                    <button id="backupBtn" type="button" class="data-tool-btn flex items-center justify-center gap-1.5 bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 text-[11px] sm:text-xs font-bold py-2 px-1 rounded-xl shadow-xs transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M12 4v12m0 0l-4-4m4 4l4-4" /></svg>
+                        <span>نسخة احتياطية</span>
+                    </button>
+                    <button id="restoreBtn" type="button" class="flex items-center justify-center gap-1.5 bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 text-[11px] sm:text-xs font-bold py-2 px-1 rounded-xl shadow-xs transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M12 16V4m0 0L8 8m4-4l4 4" /></svg>
+                        <span>استرجاع نسخة</span>
+                    </button>
+                    <button id="exportExcelBtn" type="button" class="data-tool-btn flex items-center justify-center gap-1.5 bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 text-[11px] sm:text-xs font-bold py-2 px-1 rounded-xl shadow-xs transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-6m3 6V7m3 10v-3M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                        <span>تصدير لإكسل</span>
+                    </button>
+                    <input id="restoreFileInput" type="file" accept=".json,application/json,text/plain" class="hidden">
+                </div>
+
+                <div id="syncRow" class="mt-2 flex items-center justify-between gap-2">
+                    <button id="syncOpenBtn" type="button" class="flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-slate-500 hover:text-slate-800 px-1 py-1 rounded-lg transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>
+                        <span>المزامنة مع جوجل شيتس</span>
+                    </button>
+                    <span id="syncStatus" class="hidden items-center gap-1.5 text-[11px] font-semibold text-slate-500" aria-live="polite">
+                        <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                        <span id="syncStatusText"></span>
+                    </span>
+                </div>
+                <a id="openSheetBtn" class="hidden mt-1 inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-emerald-700 hover:text-emerald-900 px-1 py-1 rounded-lg transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                    <span>افتح الشيت</span>
+                </a>
+            </header>
+
+            <!-- اختيار العربية -->
+            <div id="carSwitcher" class="grid grid-cols-3 gap-1 bg-slate-200/70 p-1 rounded-2xl mb-4" role="tablist" aria-label="اختيار العربية">
+                <button type="button" data-car-view="lada" class="car-tab py-2.5 rounded-xl text-sm font-extrabold transition-all">لادا</button>
+                <button type="button" data-car-view="logan" class="car-tab py-2.5 rounded-xl text-sm font-extrabold transition-all">لوجان</button>
+                <button type="button" data-car-view="both" class="car-tab py-2.5 rounded-xl text-sm font-extrabold transition-all">الاتنين</button>
+            </div>
+
+            <!-- الإجماليات -->
+            <section id="summarySection" class="mb-4" aria-label="الإجماليات"></section>
+
+            <!-- تنبيه تغيير الزيت -->
+            <section id="oilSection" class="mb-4 flex flex-col gap-2" aria-label="ميعاد تغيير الزيت"></section>
+
+            <!-- زر التسجيل -->
+            <button id="addBtn" type="button" class="group w-full bg-rose-500 hover:bg-rose-600 active:scale-[0.98] text-white p-4 rounded-2xl shadow-lg shadow-rose-500/20 transition-all flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-lg font-extrabold leading-tight">سجّل مصروف</p>
+                        <p id="addBtnSub" class="text-xs text-white/80 font-semibold">بنزين، زيت، صيانة وغيرها</p>
+                    </div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white/70 group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+            </button>
+
+            <!-- الإحصائيات -->
+            <section id="statsSection" class="mb-4" aria-label="الإحصائيات"></section>
+
+            <!-- السجل -->
+            <section class="flex-1 flex flex-col" aria-label="سجل المصاريف">
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="text-base font-extrabold text-slate-900">سجل المصاريف</h2>
+                    <span id="listCount" class="text-xs font-semibold text-slate-400"></span>
+                </div>
+                <div id="categoryFilter" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-1"></div>
+                <div id="transactionsList" class="flex flex-col gap-2.5 pb-6"></div>
+            </section>
+        </div>
+
+        <!-- ==================== 2. شاشة التسجيل والتعديل ==================== -->
+        <div id="formView" class="hidden flex-1 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+                <h2 id="formTitle" class="text-xl font-extrabold text-slate-900">مصروف جديد</h2>
+                <button id="formCloseBtn" type="button" class="text-sm font-bold text-slate-400 hover:text-slate-700 px-3 py-2 rounded-xl hover:bg-slate-100">رجوع</button>
+            </div>
+
+            <div class="bg-white rounded-3xl p-4 shadow-xs border border-slate-100 flex flex-col gap-4">
+                <div>
+                    <p class="text-xs font-bold text-slate-600 mb-1.5">العربية</p>
+                    <div id="formCarOptions" class="grid grid-cols-2 gap-2"></div>
+                </div>
+
+                <div>
+                    <p class="text-xs font-bold text-slate-600 mb-1.5">النوع</p>
+                    <div id="formCategoryOptions" class="grid grid-cols-3 gap-2"></div>
+                </div>
+
+                <div>
+                    <label for="amountInput" class="block text-xs font-bold text-slate-600 mb-1.5">المبلغ (ج.م)</label>
+                    <input id="amountInput" type="text" inputmode="decimal" dir="ltr" autocomplete="off" placeholder="0" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-xl font-bold text-left text-slate-900 placeholder:text-slate-300 focus:outline-none focus:border-slate-400 focus:bg-white">
+                </div>
+
+                <div id="fuelBox" class="hidden bg-amber-50/60 border border-amber-100 rounded-2xl p-3">
+                    <label for="litersInput" class="block text-xs font-bold text-slate-600 mb-1.5">عدد اللترات <span class="font-semibold text-slate-400">(اختياري)</span></label>
+                    <input id="litersInput" type="text" inputmode="decimal" dir="ltr" autocomplete="off" placeholder="مثلاً 30" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-left text-slate-800 placeholder:text-slate-300 focus:outline-none focus:border-slate-400">
+                    <label class="mt-2.5 flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer select-none">
+                        <input id="fullTankInput" type="checkbox" class="w-5 h-5 rounded accent-slate-900" checked>
+                        <span>فوّلت التانك لآخره</span>
+                    </label>
+                    <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">لو فوّلت لآخره وكتبت العداد واللترات، هنحسبلك العربية بتصرف كام لتر في كل 100 كم.</p>
+                </div>
+
+                <div>
+                    <label for="odometerInput" class="block text-xs font-bold text-slate-600 mb-1.5">قراية العداد (كم) <span class="font-semibold text-slate-400">(اختياري)</span></label>
+                    <input id="odometerInput" type="text" inputmode="numeric" dir="ltr" autocomplete="off" placeholder="مثلاً 85000" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-left text-slate-800 placeholder:text-slate-300 focus:outline-none focus:border-slate-400 focus:bg-white">
+                    <p id="odometerHint" class="hidden text-[11px] text-slate-500 mt-1"></p>
+                </div>
+
+                <div>
+                    <label for="titleInput" class="block text-xs font-bold text-slate-600 mb-1.5">الوصف <span class="font-semibold text-slate-400">(اختياري)</span></label>
+                    <input id="titleInput" type="text" autocomplete="off" maxlength="200" placeholder="مثلاً: بنزين 92، تغيير تيل فرامل…" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 placeholder:text-slate-300 focus:outline-none focus:border-slate-400 focus:bg-white">
+                </div>
+
+                <div>
+                    <p class="text-xs font-bold text-slate-600 mb-1.5">طريقة الدفع</p>
+                    <div id="formMethodOptions" class="grid grid-cols-2 gap-2"></div>
+                </div>
+
+                <div>
+                    <label for="dateInput" class="block text-xs font-bold text-slate-600 mb-1.5">التاريخ</label>
+                    <div class="flex gap-2">
+                        <input id="dateInput" type="date" class="flex-1 min-w-0 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 focus:outline-none focus:border-slate-400 focus:bg-white">
+                        <button id="todayBtn" type="button" class="shrink-0 px-4 rounded-2xl text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">النهارده</button>
+                    </div>
+                </div>
+
+                <p id="formError" class="hidden text-xs font-bold text-rose-600"></p>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <button id="formSaveBtn" type="button" class="w-full py-3.5 px-4 rounded-2xl font-bold text-white bg-slate-900 hover:bg-slate-700 transition-all">حفظ</button>
+                    <button id="formCancelBtn" type="button" class="w-full py-3.5 px-4 rounded-2xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all">إلغاء</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد المسح -->
+    <div id="confirmClearModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl text-center">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">مسح سجل المصاريف؟</h3>
+            <p class="text-sm text-slate-500 mb-6">سيتم حذف كل مصاريف العربيتين نهائياً ولا يمكن التراجع عن ذلك.</p>
+            <div class="grid grid-cols-2 gap-3">
+                <button id="confirmClearBtn" type="button" class="w-full py-3 px-4 rounded-2xl font-bold text-white bg-rose-500 hover:bg-rose-600 transition-all">نعم، مسح الكل</button>
+                <button id="cancelClearBtn" type="button" class="w-full py-3 px-4 rounded-2xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة اختيار طريقة الاسترجاع -->
+    <div id="restoreModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl text-center">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center mx-auto mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M12 16V4m0 0L8 8m4-4l4 4" /></svg>
+            </div>
+            <h3 id="restoreModalTitle" class="text-lg font-extrabold text-slate-900 mb-2">استرجاع النسخة الاحتياطية</h3>
+            <p id="restoreModalText" class="text-sm text-slate-500 mb-6">وجدنا عمليات في هذه النسخة. كيف تريد استرجاعها؟</p>
+            <div class="flex flex-col gap-3">
+                <button id="restoreMergeBtn" type="button" class="w-full py-3 px-4 rounded-2xl font-bold text-white bg-slate-900 hover:bg-slate-700 transition-all">إضافة للبيانات الحالية</button>
+                <button id="restoreReplaceBtn" type="button" class="w-full py-3 px-4 rounded-2xl font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 transition-all">استبدال البيانات الحالية</button>
+                <button id="restoreCancelBtn" type="button" class="w-full py-3 px-4 rounded-2xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة المزامنة مع جوجل شيتس -->
+    <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl text-center my-auto">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">المزامنة مع جوجل شيتس</h3>
+
+            <div id="syncSetupView">
+                <p class="text-sm text-slate-500 mb-4">كل مصروف تسجله يتحفظ لوحده في شيت «مصاريف العربيات» على حسابك في جوجل، وتقدر ترجّعه منه في أي وقت.</p>
+
+                <p id="syncNotReadyNote" class="hidden text-sm font-bold text-amber-700 bg-amber-50 rounded-2xl px-3 py-3 mb-4">الربط بالشيت لسه مش متاح. هيشتغل قريب، ولحد ما يشتغل مصاريفك محفوظة على الموبايل.</p>
+
+                <div id="syncPasswordLoginBox" class="hidden text-right mb-4">
+                    <label for="syncLoginPasswordInput" class="block text-xs font-bold text-slate-600 mb-1.5">كلمة سر الربط</label>
+                    <input id="syncLoginPasswordInput" type="password" dir="ltr" autocomplete="current-password" autocapitalize="off" spellcheck="false" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-left text-slate-800 placeholder:text-slate-300 focus:outline-none focus:border-slate-400 focus:bg-white">
+                    <p id="syncLoginError" class="hidden text-xs font-bold text-rose-600 mt-2"></p>
+                    <button id="syncLoginBtn" type="button" class="w-full mt-3 py-3 px-4 rounded-2xl font-bold text-white bg-slate-900 hover:bg-slate-700 transition-all">اربط بكلمة السر</button>
+                    <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">اكتب كلمة السر اللي اخترتها من قايمة «مصاريف العربيات» في الشيت، وهترجع مصاريفك.</p>
+                </div>
+
+                <details id="syncManualBox" class="text-right">
+                <summary id="syncManualSummary" class="text-xs font-bold text-slate-500 cursor-pointer mb-3 text-center">أو اربط بالباركود أو بالرابط والكود</summary>
+                <div class="text-right mb-3">
+                    <label for="syncUrlInput" class="block text-xs font-bold text-slate-600 mb-1.5">رابط الشيت</label>
+                    <input id="syncUrlInput" type="url" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/..." class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-left text-slate-800 placeholder:text-slate-300 focus:outline-none focus:border-slate-400 focus:bg-white">
+                </div>
+                <div class="text-right mb-3">
+                    <label for="syncTokenInput" class="block text-xs font-bold text-slate-600 mb-1.5">كود الربط</label>
+                    <input id="syncTokenInput" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-left text-slate-800 placeholder:text-slate-300 focus:outline-none focus:border-slate-400 focus:bg-white">
+                </div>
+                <div class="text-right mb-3">
+                    <label for="syncSheetInput" class="block text-xs font-bold text-slate-600 mb-1.5">رابط فتح الشيت</label>
+                    <input id="syncSheetInput" type="url" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اختياري" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-left text-slate-800 placeholder:text-slate-300 focus:outline-none focus:border-slate-400 focus:bg-white">
+                    <p class="mt-1.5 text-[11px] text-slate-400 leading-relaxed">اختياري. لو كتبته هيظهر زرار يفتح الشيت من التطبيق.</p>
+                </div>
+                <p id="syncSetupError" class="hidden text-xs font-bold text-rose-600 mb-3"></p>
+                </details>
+            </div>
+
+            <div id="syncActiveView" class="hidden">
+                <p class="text-sm text-slate-500 mb-1">المزامنة شغالة. أي إضافة أو تعديل أو حذف بيتحفظ في الشيت لوحده.</p>
+                <p id="syncActiveInfo" class="text-xs font-semibold text-slate-400 mb-4"></p>
+                <p id="syncActiveError" class="hidden text-xs font-bold text-rose-600 mb-3"></p>
+
+                <details id="syncPasswordBox" class="text-right mb-4 bg-slate-50 rounded-2xl px-3 py-2.5">
+                    <summary id="syncPasswordSummary" class="text-sm font-bold text-slate-700 cursor-pointer">كلمة سر الربط</summary>
+                    <p id="syncPasswordHint" class="text-xs text-slate-500 mt-2 mb-3 leading-relaxed">اختر كلمة سر تربط بها أي موبايل جديد من غير باركود. اكتبها مرتين.</p>
+                    <input id="syncNewPasswordInput" type="password" dir="ltr" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="كلمة السر (8 على الأقل)" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-left text-slate-800 placeholder:text-slate-300 focus:outline-none focus:border-slate-400 mb-2">
+                    <input id="syncNewPasswordInput2" type="password" dir="ltr" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="اكتبها مرة تانية" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-left text-slate-800 placeholder:text-slate-300 focus:outline-none focus:border-slate-400">
+                    <p id="syncPasswordMsg" class="hidden text-xs font-bold mt-2"></p>
+                    <button id="syncPasswordSaveBtn" type="button" class="w-full mt-3 py-3 px-4 rounded-2xl font-bold text-white bg-slate-900 hover:bg-slate-700 transition-all">حفظ كلمة السر</button>
+                </details>
+            </div>
+
+            <div id="syncSetupButtons" class="flex flex-col gap-3 mt-2">
+                <button id="syncSaveBtn" type="button" class="w-full py-3 px-4 rounded-2xl font-bold text-white bg-slate-900 hover:bg-slate-700 transition-all">حفظ وبدء المزامنة</button>
+                <button id="syncCancelBtn" type="button" class="w-full py-3 px-4 rounded-2xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all">إلغاء</button>
+            </div>
+            <div id="syncActiveButtons" class="hidden flex flex-col gap-3">
+                <a id="openSheetModalBtn" class="hidden w-full py-3 px-4 rounded-2xl font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-all text-center">افتح الشيت</a>
+                <button id="syncRestoreBtn" type="button" class="w-full py-3 px-4 rounded-2xl font-bold text-white bg-slate-900 hover:bg-slate-700 transition-all">استرجاع من الشيت</button>
+                <button id="syncNowBtn" type="button" class="w-full py-3 px-4 rounded-2xl font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-all">حفظ الآن</button>
+                <button id="syncDisconnectBtn" type="button" class="w-full py-3 px-4 rounded-2xl font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 transition-all">فصل المزامنة</button>
+                <button id="syncCloseBtn" type="button" class="w-full py-2 px-4 rounded-2xl text-sm font-bold text-slate-400 hover:text-slate-600 transition-all">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-2xl shadow-xl transition-all text-center w-max max-w-[92vw]">تم الحفظ</div>
+
+    <script>
+        /* ==================== الحسابات (بدون واجهة) ==================== */
+        window.CarCalc = (function () {
+            function num(v) { const n = Number(v); return isFinite(n) && n > 0 ? n : null; }
+            function byOdo(a, b) {
+                if (a.odometer !== b.odometer) return a.odometer - b.odometer;
+                if ((a.date || '') !== (b.date || '')) return (a.date || '') < (b.date || '') ? -1 : 1;
+                return String(a.id) < String(b.id) ? -1 : 1;
+            }
+            /* متوسط الاستهلاك (لتر لكل 100 كم) من تفويلات كاملة متتالية فيها العداد.
+               اللترات بين تفويلتين كاملتين = كل اللترات اللي اتحطت بعد الأولى لحد التانية (شاملة التانية).
+               أي فترة ناقصة بيانات أو غير منطقية بتتجاهل. لو مفيش ولا فترة سليمة: null */
+            function consumption(ops, car) {
+                const fuel = ops.filter((t) => t.car === car && t.category === 'fuel');
+                const withOdo = fuel.filter((t) => num(t.odometer)).slice().sort(byOdo);
+                const noOdo = fuel.filter((t) => !num(t.odometer));
+                let start = null, liters = 0, valid = true, totalL = 0, totalKm = 0, intervals = 0, last = null;
+                for (const f of withOdo) {
+                    if (start) {
+                        if (num(f.liters)) liters += Number(f.liters); else valid = false;
+                        if (f.fullTank !== false) {
+                            const km = Number(f.odometer) - Number(start.odometer);
+                            const gap = noOdo.some((t) => t.date && start.date && f.date && t.date > start.date && t.date < f.date);
+                            if (valid && !gap && km > 0) {
+                                const per100 = liters / km * 100;
+                                if (per100 >= 2 && per100 <= 40) { totalL += liters; totalKm += km; intervals++; last = per100; }
+                            }
+                            start = f; liters = 0; valid = true;
+                        }
+                    } else if (f.fullTank !== false) {
+                        start = f; liters = 0; valid = true;
+                    }
+                }
+                if (!totalKm) return null;
+                return { per100: totalL / totalKm * 100, km: totalKm, liters: totalL, intervals: intervals, last: last };
+            }
+            /* تكلفة الكيلو: كل المصاريف من أول قراية عداد لحد دلوقتي ÷ المسافة بين أقل وأعلى قراية */
+            function costPerKm(ops, car) {
+                const mine = ops.filter((t) => t.car === car);
+                const reads = mine.filter((t) => num(t.odometer)).slice().sort(byOdo);
+                if (reads.length < 2) return null;
+                const first = reads[0], km = Number(reads[reads.length - 1].odometer) - Number(first.odometer);
+                if (!(km > 0)) return null;
+                const from = first.date || '';
+                const spend = mine.filter((t) => !from || !t.date || t.date >= from).reduce((s, t) => s + Number(t.amount || 0), 0);
+                return { perKm: spend / km, km: km, spend: spend };
+            }
+            function latestOdometer(ops, car) {
+                let m = null;
+                ops.forEach((t) => { if (t.car === car && num(t.odometer) && (m === null || Number(t.odometer) > m)) m = Number(t.odometer); });
+                return m;
+            }
+            /* ميعاد تغيير الزيت: آخر تغيير زيت بالعداد + المسافة المحددة */
+            function oilStatus(ops, car, interval) {
+                interval = num(interval);
+                const latest = latestOdometer(ops, car);
+                let lastOil = null;
+                ops.forEach((t) => {
+                    if (t.car === car && t.category === 'oil' && num(t.odometer) && (!lastOil || Number(t.odometer) > Number(lastOil.odometer))) lastOil = t;
+                });
+                if (!lastOil || !interval) return { state: 'none', interval: interval, latest: latest };
+                const due = Number(lastOil.odometer) + interval;
+                const remaining = due - latest;
+                const state = remaining <= 0 ? 'overdue' : (remaining < 500 ? 'soon' : 'ok');
+                return { state: state, interval: interval, latest: latest, lastOil: Number(lastOil.odometer), due: due, remaining: remaining };
+            }
+            function monthly(ops, months, today) {
+                const d = today ? new Date(today + 'T00:00:00') : new Date();
+                const keys = [];
+                for (let i = months - 1; i >= 0; i--) {
+                    const x = new Date(d.getFullYear(), d.getMonth() - i, 1);
+                    keys.push(x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0'));
+                }
+                const sums = {};
+                keys.forEach((k) => { sums[k] = 0; });
+                ops.forEach((t) => { const k = (t.date || '').slice(0, 7); if (k in sums) sums[k] += Number(t.amount || 0); });
+                return keys.map((k) => ({ month: k, total: sums[k] }));
+            }
+            return { consumption, costPerKm, latestOdometer, oilStatus, monthly };
+        })();
+    </script>
+
+    <script>
+        (function () {
+            const STORAGE_KEY = 'car-expenses-preview:v1';
+            const SETTINGS_KEY = 'car-expenses-preview:settings_v1';
+            const VIEW_KEY = 'car-expenses-preview:view';
+            const CARS = { lada: 'لادا', logan: 'لوجان' };
+            const CARS_THE = { lada: 'اللادا', logan: 'اللوجان' };
+            const CAR_KEYS = ['lada', 'logan'];
+            const CAR_STYLE = {
+                lada: { badge: 'bg-sky-50 text-sky-700', dot: 'bg-sky-500', bar: 'bg-sky-400' },
+                logan: { badge: 'bg-violet-50 text-violet-700', dot: 'bg-violet-500', bar: 'bg-violet-400' }
+            };
+            const CATEGORIES = [
+                { key: 'fuel', label: 'بنزين', icon: '⛽' },
+                { key: 'oil', label: 'زيت وفلتر', icon: '🛢️' },
+                { key: 'maintenance', label: 'صيانة وقطع غيار', icon: '🔧' },
+                { key: 'tires', label: 'كاوتش', icon: '🛞' },
+                { key: 'wash', label: 'غسيل', icon: '🧽' },
+                { key: 'license', label: 'رخصة وتأمين', icon: '📄' },
+                { key: 'fines', label: 'مخالفات', icon: '🚨' },
+                { key: 'parking', label: 'ركنة', icon: '🅿️' },
+                { key: 'other', label: 'أخرى', icon: '📦' }
+            ];
+            const CAT = {};
+            CATEGORIES.forEach((c) => { CAT[c.key] = c; });
+            const METHODS = ['كاش', 'فيزا', 'كريديت', 'انستاباى صادر'];
+            const DEFAULT_INTERVALS = { lada: 5000, logan: 10000 };
+
+            let transactions = [];
+            let settings = { oilInterval: Object.assign({}, DEFAULT_INTERVALS) };
+            let view = 'lada';
+            let categoryFilter = 'all';
+            let toastTimer = null;
+            let editingId = null;
+            let editingOil = null;
+            let pendingDeleteId = null;
+            let pendingDeleteTimer = null;
+            let form = { car: 'lada', category: 'fuel', method: 'كاش' };
+
+            const $ = (id) => document.getElementById(id);
+            const landingView = $('landingView');
+            const formView = $('formView');
+            const summarySection = $('summarySection');
+            const oilSection = $('oilSection');
+            const statsSection = $('statsSection');
+            const listEl = $('transactionsList');
+            const listCount = $('listCount');
+            const categoryFilterEl = $('categoryFilter');
+            const clearAllBtn = $('clearAllBtn');
+            const toastEl = $('toast');
+            const amountInput = $('amountInput');
+            const litersInput = $('litersInput');
+            const fullTankInput = $('fullTankInput');
+            const odometerInput = $('odometerInput');
+            const odometerHint = $('odometerHint');
+            const titleInput = $('titleInput');
+            const dateInput = $('dateInput');
+            const formError = $('formError');
+            const formSaveBtn = $('formSaveBtn');
+            const fuelBox = $('fuelBox');
+
+            /* ==================== مساعدات ==================== */
+            function loadAll() {
+                try {
+                    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                    transactions = Array.isArray(saved) ? saved.map(sanitizeTransaction).filter(Boolean) : [];
+                } catch (e) { transactions = []; }
+                try {
+                    const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null');
+                    if (s && s.oilInterval) CAR_KEYS.forEach((c) => { const n = Number(s.oilInterval[c]); if (n > 0) settings.oilInterval[c] = n; });
+                } catch (e) {}
+                try {
+                    const v = localStorage.getItem(VIEW_KEY);
+                    if (v === 'lada' || v === 'logan' || v === 'both') view = v;
+                } catch (e) {}
+            }
+            function saveTransactions() {
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions)); }
+                catch (e) { showToast('مساحة التخزين ممتلئة؛ تم الحفظ مؤقتاً في هذه الجلسة'); }
+            }
+            function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {} }
+            function toEnglishDigits(s) {
+                return String(s == null ? '' : s)
+                    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+                    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
+                    .replace(/[٫]/g, '.').replace(/[٬,\s]/g, '');
+            }
+            function parseNum(s) {
+                const t = toEnglishDigits(s);
+                if (!t) return null;
+                if (!/^\d*\.?\d+$|^\d+\.$/.test(t)) return NaN;
+                return Number(t);
+            }
+            function fmt(n, digits) {
+                return Number(n).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: digits == null ? 2 : digits });
+            }
+            function today() {
+                const d = new Date();
+                return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            }
+            function formatDate(v) {
+                try {
+                    if (!v) return '';
+                    const [y, m, d] = v.split('-').map(Number);
+                    return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(y, m - 1, d));
+                } catch (e) { return ''; }
+            }
+            function monthLabel(k) {
+                try {
+                    const [y, m] = k.split('-').map(Number);
+                    return new Intl.DateTimeFormat('ar-EG', { month: 'short' }).format(new Date(y, m - 1, 1));
+                } catch (e) { return k; }
+            }
+            function escapeHTML(str) { const d = document.createElement('div'); d.textContent = str == null ? '' : String(str); return d.innerHTML; }
+            function showToast(message) {
+                toastEl.textContent = message;
+                toastEl.classList.remove('hidden');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2600);
+            }
+            function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+            function sortByDateDesc(list) {
+                return list.map((item, index) => ({ item, index })).sort((x, y) => {
+                    const dx = x.item.date || '', dy = y.item.date || '';
+                    if (dx !== dy) return dx < dy ? 1 : -1;
+                    const ox = Number(x.item.odometer) || 0, oy = Number(y.item.odometer) || 0;
+                    if (ox !== oy) return oy - ox;
+                    return x.index - y.index;
+                }).map((o) => o.item);
+            }
+            function viewOps() { return view === 'both' ? transactions : transactions.filter((t) => t.car === view); }
+            function sum(list) { return list.reduce((s, t) => s + Number(t.amount || 0), 0); }
+
+            /* ==================== الواجهة ==================== */
+            function renderSwitcher() {
+                document.querySelectorAll('.car-tab').forEach((b) => {
+                    const on = b.getAttribute('data-car-view') === view;
+                    b.className = 'car-tab py-2.5 rounded-xl text-sm font-extrabold transition-all ' + (on ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800');
+                    b.setAttribute('aria-selected', on ? 'true' : 'false');
+                });
+                $('addBtnSub').textContent = view === 'both' ? 'بنزين، زيت، صيانة وغيرها' : CARS_THE[view] + ': بنزين، زيت، صيانة وغيرها';
+            }
+
+            function card(label, value, color, id, sub) {
+                return `<div class="bg-white rounded-2xl p-3.5 shadow-xs border border-slate-100 min-w-0">
+                    <div class="flex items-center gap-2 mb-1"><span class="w-2.5 h-2.5 rounded-full ${color}"></span><p class="text-xs sm:text-sm font-semibold text-slate-500 truncate">${label}</p></div>
+                    <div class="flex items-baseline gap-1.5"><span id="${id}" class="text-lg sm:text-xl font-bold text-slate-900" dir="ltr">${fmt(value)}</span><span class="text-xs font-semibold text-slate-500">ج.م</span></div>
+                    ${sub ? `<p class="text-[11px] text-slate-400 font-semibold mt-0.5">${sub}</p>` : ''}
+                </div>`;
+            }
+
+            function renderSummary() {
+                const month = today().slice(0, 7);
+                if (view === 'both') {
+                    const l = transactions.filter((t) => t.car === 'lada'), g = transactions.filter((t) => t.car === 'logan');
+                    summarySection.innerHTML = `<div class="grid grid-cols-2 gap-3">
+                        ${card('لادا', sum(l), CAR_STYLE.lada.dot, 'totalLada')}
+                        ${card('لوجان', sum(g), CAR_STYLE.logan.dot, 'totalLogan')}
+                    </div>
+                    <div class="mt-3 bg-slate-900 text-white rounded-2xl p-3.5 flex items-center justify-between">
+                        <p class="text-sm font-bold text-white/80">إجمالي العربيتين</p>
+                        <p class="text-xl font-extrabold"><span id="totalBoth" dir="ltr">${fmt(sum(transactions))}</span> <span class="text-xs font-semibold text-white/70">ج.م</span></p>
+                    </div>`;
+                } else {
+                    const mine = viewOps();
+                    const thisMonth = mine.filter((t) => (t.date || '').slice(0, 7) === month);
+                    summarySection.innerHTML = `<div class="grid grid-cols-2 gap-3">
+                        ${card('إجمالي ' + CARS[view], sum(mine), 'bg-rose-500', 'totalCar')}
+                        ${card('الشهر ده', sum(thisMonth), 'bg-amber-400', 'totalMonth')}
+                    </div>`;
+                }
+            }
+
+            function oilCard(car) {
+                const st = CarCalc.oilStatus(transactions, car, settings.oilInterval[car]);
+                const name = CARS[car];
+                const editing = editingOil === car;
+                let body, tone;
+                if (st.state === 'none') {
+                    tone = 'bg-white border-slate-100';
+                    body = `<p class="text-sm font-bold text-slate-700">سجّل آخر تغيير زيت مع قراية العداد، وهنفكّرك بالميعاد الجاي.</p>`;
+                } else {
+                    const rem = Math.abs(st.remaining);
+                    if (st.state === 'overdue') {
+                        tone = 'bg-rose-50 border-rose-200';
+                        body = `<p class="oil-msg text-base font-extrabold text-rose-700">${st.remaining === 0 ? 'جه ميعاد تغيير الزيت' : 'فات ميعاد تغيير الزيت بـ <span dir="ltr">' + fmt(rem, 0) + '</span> كم'}</p>`;
+                    } else if (st.state === 'soon') {
+                        tone = 'bg-amber-50 border-amber-200';
+                        body = `<p class="oil-msg text-base font-extrabold text-amber-700">باقي <span dir="ltr">${fmt(rem, 0)}</span> كم بس على تغيير الزيت</p>`;
+                    } else {
+                        tone = 'bg-white border-slate-100';
+                        body = `<p class="oil-msg text-base font-extrabold text-emerald-700">باقي <span dir="ltr">${fmt(rem, 0)}</span> كم على تغيير الزيت</p>`;
+                    }
+                    body += `<p class="text-[11px] font-semibold text-slate-500 mt-0.5">الميعاد الجاي عند <span dir="ltr">${fmt(st.due, 0)}</span> كم • آخر قراية <span dir="ltr">${fmt(st.latest, 0)}</span> كم</p>`;
+                }
+                const editor = editing
+                    ? `<div class="mt-2 flex items-center gap-2">
+                        <input id="oilIntervalInput" type="text" inputmode="numeric" dir="ltr" value="${st.interval || ''}" class="w-28 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-left font-bold focus:outline-none focus:border-slate-400">
+                        <span class="text-xs font-semibold text-slate-500">كم</span>
+                        <button type="button" data-oil-save="${car}" class="mr-auto px-3 py-2 rounded-xl text-xs font-bold text-white bg-slate-900">حفظ</button>
+                        <button type="button" data-oil-cancel="${car}" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100">إلغاء</button>
+                       </div>`
+                    : '';
+                return `<div class="oil-card rounded-2xl p-3.5 shadow-xs border ${tone}" data-oil-car="${car}" data-oil-state="${st.state}">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <p class="text-xs font-bold text-slate-500">🛢️ تغيير الزيت${view === 'both' ? ' • ' + name : ''}</p>
+                        <button type="button" data-oil-edit="${car}" class="text-[11px] font-bold text-slate-500 hover:text-slate-800 bg-slate-100/80 px-2 py-1 rounded-lg">كل <span dir="ltr">${fmt(st.interval || 0, 0)}</span> كم ✎</button>
+                    </div>
+                    ${body}${editor}
+                </div>`;
+            }
+
+            function renderOil() {
+                const cars = view === 'both' ? CAR_KEYS : [view];
+                oilSection.innerHTML = cars.map(oilCard).join('');
+                const inp = $('oilIntervalInput');
+                if (inp) { inp.focus(); inp.select(); }
+            }
+
+            function renderStats() {
+                const months = CarCalc.monthly(viewOps(), 6);
+                const max = Math.max(1, ...months.map((m) => m.total));
+                const bars = months.map((m) => {
+                    const h = Math.round((m.total / max) * 64);
+                    return `<div class="flex-1 flex flex-col items-center justify-end gap-1 min-w-0">
+                        <span class="text-[10px] font-bold text-slate-500" dir="ltr">${m.total ? fmt(m.total, 0) : ''}</span>
+                        <div class="w-full max-w-[34px] rounded-t-lg ${m.total ? 'bg-rose-400' : 'bg-slate-100'}" style="height:${Math.max(m.total ? 6 : 3, h)}px"></div>
+                        <span class="text-[10px] font-semibold text-slate-400 truncate">${monthLabel(m.month)}</span>
+                    </div>`;
+                }).join('');
+                let tiles = '';
+                if (view !== 'both') {
+                    const c = CarCalc.consumption(transactions, view);
+                    const k = CarCalc.costPerKm(transactions, view);
+                    tiles = `<div class="grid grid-cols-2 gap-3 mb-3">
+                        <div class="bg-slate-50 rounded-2xl p-3" id="consumptionTile">
+                            <p class="text-[11px] font-bold text-slate-500 mb-0.5">⛽ الاستهلاك</p>
+                            ${c ? `<p class="text-lg font-extrabold text-slate-900"><span id="consumptionValue" dir="ltr">${fmt(c.per100, 1)}</span> <span class="text-xs font-semibold text-slate-500">لتر / 100 كم</span></p>
+                                   <p class="text-[10px] font-semibold text-slate-400">من <span dir="ltr">${fmt(c.km, 0)}</span> كم مسجلة</p>`
+                                : `<p id="consumptionEmpty" class="text-[11px] font-semibold text-slate-400 leading-relaxed">محتاج تفويلتين كاملتين على الأقل فيهم العداد واللترات</p>`}
+                        </div>
+                        <div class="bg-slate-50 rounded-2xl p-3" id="costTile">
+                            <p class="text-[11px] font-bold text-slate-500 mb-0.5">🛣️ تكلفة الكيلو</p>
+                            ${k ? `<p class="text-lg font-extrabold text-slate-900"><span id="costPerKmValue" dir="ltr">${fmt(k.perKm, 2)}</span> <span class="text-xs font-semibold text-slate-500">ج.م / كم</span></p>
+                                   <p class="text-[10px] font-semibold text-slate-400">على <span dir="ltr">${fmt(k.km, 0)}</span> كم</p>`
+                                : `<p id="costEmpty" class="text-[11px] font-semibold text-slate-400 leading-relaxed">محتاج قرايتين عداد مختلفتين على الأقل</p>`}
+                        </div>
+                    </div>`;
+                }
+                statsSection.innerHTML = `<div class="bg-white rounded-3xl p-4 shadow-xs border border-slate-100">
+                    ${tiles}
+                    <p class="text-xs font-bold text-slate-500 mb-2">المصاريف في آخر 6 شهور${view === 'both' ? ' (العربيتين)' : ''}</p>
+                    <div id="monthlyBars" class="flex items-end gap-1.5 h-[100px]">${bars}</div>
+                </div>`;
+            }
+
+            function renderFilter() {
+                const present = new Set(viewOps().map((t) => t.category));
+                if (categoryFilter !== 'all' && !present.has(categoryFilter)) categoryFilter = 'all';
+                const chips = [{ key: 'all', label: 'الكل', icon: '' }].concat(CATEGORIES.filter((c) => present.has(c.key)));
+                categoryFilterEl.innerHTML = present.size < 2 ? '' : chips.map((c) => {
+                    const on = c.key === categoryFilter;
+                    return `<button type="button" data-filter="${c.key}" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${on ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 border border-slate-200'}">${c.icon ? c.icon + ' ' : ''}${c.label}</button>`;
+                }).join('');
+            }
+
+            function renderList() {
+                const list = sortByDateDesc(viewOps().filter((t) => categoryFilter === 'all' || t.category === categoryFilter));
+                listCount.textContent = list.length ? list.length + (list.length <= 10 && list.length >= 3 ? ' مصاريف' : ' مصروف') : '';
+                if (!list.length) {
+                    listEl.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center border border-slate-100 shadow-xs">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-2xl flex items-center justify-center mx-auto mb-3">🚗</div>
+                        <p class="text-slate-500 font-semibold text-sm">لسه مفيش مصاريف مسجلة${view === 'both' ? '' : ' لعربية ' + CARS_THE[view]}</p>
+                    </div>`;
+                    return;
+                }
+                listEl.innerHTML = list.map((t) => {
+                    const c = CAT[t.category] || CAT.other;
+                    const details = [];
+                    if (t.odometer) details.push(`<span class="inline-block bg-slate-100 text-slate-600 font-semibold px-2 py-0.5 rounded-lg text-[11px]">العداد <span dir="ltr">${fmt(t.odometer, 0)}</span></span>`);
+                    if (t.category === 'fuel' && t.liters) details.push(`<span class="inline-block bg-amber-50 text-amber-700 font-semibold px-2 py-0.5 rounded-lg text-[11px]"><span dir="ltr">${fmt(t.liters, 2)}</span> لتر${t.fullTank === false ? '' : ' • تانك كامل'}</span>`);
+                    if (t.method) details.push(`<span class="inline-block bg-slate-100 text-slate-600 font-semibold px-2 py-0.5 rounded-lg text-[11px]">${escapeHTML(t.method)}</span>`);
+                    const carBadge = view === 'both' ? `<span class="inline-block ${CAR_STYLE[t.car].badge} font-bold px-2 py-0.5 rounded-lg text-[11px]">${CARS[t.car]}</span>` : '';
+                    const armed = pendingDeleteId === t.id;
+                    return `<div class="tx-item bg-white rounded-2xl p-3.5 shadow-xs border border-slate-100 flex items-start justify-between gap-2" data-id="${escapeHTML(t.id)}">
+                        <div class="flex items-start gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-slate-50 text-xl flex items-center justify-center shrink-0">${c.icon}</div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap"><p class="font-bold text-slate-900 text-sm">${c.label}</p>${carBadge}</div>
+                                ${t.title ? `<p class="text-xs text-slate-600 break-words">${escapeHTML(t.title)}</p>` : ''}
+                                <p class="text-[11px] text-slate-400 font-semibold">${formatDate(t.date)}</p>
+                                ${details.length ? `<div class="flex flex-wrap gap-1 mt-1">${details.join('')}</div>` : ''}
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end gap-1.5 shrink-0">
+                            <p class="font-extrabold text-rose-600 text-sm whitespace-nowrap"><span dir="ltr">${fmt(t.amount)}</span> <span class="text-[11px] font-semibold">ج.م</span></p>
+                            <div class="flex items-center gap-1">
+                                <button type="button" data-edit-id="${escapeHTML(t.id)}" class="edit-btn w-8 h-8 rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-100 flex items-center justify-center" title="تعديل" aria-label="تعديل">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+                                </button>
+                                <button type="button" data-delete-id="${escapeHTML(t.id)}" class="delete-btn ${armed ? 'px-2 bg-rose-500 text-white text-[11px] font-bold' : 'w-8 text-slate-400 hover:text-rose-600 hover:bg-rose-50'} h-8 rounded-lg flex items-center justify-center" title="حذف" aria-label="حذف">
+                                    ${armed ? 'تأكيد الحذف' : '<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            function updateUI() {
+                renderSwitcher();
+                renderSummary();
+                renderOil();
+                renderStats();
+                renderFilter();
+                renderList();
+                clearAllBtn.classList.toggle('hidden', transactions.length === 0);
+                refreshDataToolsState();
+            }
+
+            function setView(v) {
+                view = v;
+                categoryFilter = 'all';
+                editingOil = null;
+                try { localStorage.setItem(VIEW_KEY, v); } catch (e) {}
+                updateUI();
+            }
+
+            /* ==================== شاشة التسجيل والتعديل ==================== */
+            function chip(on, attr, value, label) {
+                return `<button type="button" ${attr}="${value}" class="py-2.5 px-2 rounded-2xl text-sm font-bold border transition-colors ${on ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">${label}</button>`;
+            }
+            function renderFormOptions() {
+                $('formCarOptions').innerHTML = CAR_KEYS.map((c) => chip(form.car === c, 'data-form-car', c, CARS[c])).join('');
+                $('formCategoryOptions').innerHTML = CATEGORIES.map((c) =>
+                    `<button type="button" data-form-cat="${c.key}" class="flex flex-col items-center gap-0.5 py-2 px-1 rounded-2xl text-[12px] font-bold border transition-colors leading-tight ${form.category === c.key ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}"><span class="text-lg">${c.icon}</span><span>${c.label}</span></button>`).join('');
+                $('formMethodOptions').innerHTML = METHODS.map((m) => chip(form.method === m, 'data-form-method', m, m)).join('');
+                fuelBox.classList.toggle('hidden', form.category !== 'fuel');
+                updateOdometerHint();
+            }
+            function updateOdometerHint() {
+                const latest = CarCalc.latestOdometer(transactions.filter((t) => t.id !== editingId), form.car);
+                if (latest) {
+                    odometerHint.innerHTML = 'آخر قراية عداد ' + CARS_THE[form.car] + ': <span dir="ltr">' + fmt(latest, 0) + '</span> كم';
+                    odometerHint.classList.remove('hidden');
+                } else odometerHint.classList.add('hidden');
+            }
+            function openForm(tx) {
+                editingId = tx ? tx.id : null;
+                form = {
+                    car: tx ? tx.car : (view === 'both' ? 'lada' : view),
+                    category: tx ? tx.category : 'fuel',
+                    method: tx ? (tx.method || '') : 'كاش'
+                };
+                amountInput.value = tx ? String(tx.amount) : '';
+                litersInput.value = tx && tx.liters ? String(tx.liters) : '';
+                fullTankInput.checked = tx ? tx.fullTank !== false : true;
+                odometerInput.value = tx && tx.odometer ? String(tx.odometer) : '';
+                titleInput.value = tx ? (tx.title || '') : '';
+                dateInput.value = tx ? (tx.date || today()) : today();
+                formError.classList.add('hidden');
+                $('formTitle').textContent = tx ? 'تعديل المصروف' : 'مصروف جديد';
+                formSaveBtn.textContent = tx ? 'حفظ التعديل' : 'حفظ';
+                renderFormOptions();
+                landingView.classList.add('hidden');
+                formView.classList.remove('hidden');
+                window.scrollTo(0, 0);
+                if (!tx) setTimeout(() => amountInput.focus(), 50);
+            }
+            function closeForm() {
+                editingId = null;
+                formView.classList.add('hidden');
+                landingView.classList.remove('hidden');
+            }
+            function formFail(msg, el) {
+                formError.textContent = msg;
+                formError.classList.remove('hidden');
+                if (el) el.focus();
+            }
+            function saveForm() {
+                const amount = parseNum(amountInput.value);
+                if (amount === null || isNaN(amount) || amount <= 0) return formFail('اكتب المبلغ صح (رقم أكبر من صفر).', amountInput);
+                const odo = parseNum(odometerInput.value);
+                if (odo !== null && (isNaN(odo) || odo <= 0 || odo > 3000000)) return formFail('قراية العداد لازم تكون رقم صحيح.', odometerInput);
+                let liters = null;
+                if (form.category === 'fuel') {
+                    liters = parseNum(litersInput.value);
+                    if (liters !== null && (isNaN(liters) || liters <= 0 || liters > 500)) return formFail('عدد اللترات لازم يكون رقم صحيح.', litersInput);
+                }
+                const date = /^\d{4}-\d{2}-\d{2}$/.test(dateInput.value) ? dateInput.value : today();
+                const tx = {
+                    id: editingId || newId(),
+                    car: form.car,
+                    category: form.category,
+                    amount: Math.round(amount * 100) / 100,
+                    title: titleInput.value.trim().slice(0, 200),
+                    date: date,
+                    method: form.method || '',
+                    odometer: odo ? Math.round(odo) : null,
+                    liters: liters ? Math.round(liters * 100) / 100 : null,
+                    fullTank: form.category === 'fuel' ? !!fullTankInput.checked : false
+                };
+                const wasEdit = !!editingId;
+                if (wasEdit) {
+                    transactions = transactions.map((t) => (t.id === tx.id ? tx : t));
+                } else {
+                    transactions.unshift(tx);
+                }
+                saveTransactions();
+                syncEnqueue({ kind: 'upsert', tx: tx });
+                closeForm();
+                if (view !== 'both' && view !== tx.car) view = tx.car;
+                updateUI();
+                showToast(wasEdit ? 'تم حفظ التعديل' : 'تم تسجيل المصروف');
+            }
+            function deleteTransaction(id) {
+                transactions = transactions.filter((t) => t.id !== id);
+                saveTransactions();
+                syncEnqueue({ kind: 'delete', id: id });
+                updateUI();
+                showToast('تم حذف المصروف');
+            }
+
+            /* ==================== الأحداث ==================== */
+            $('carSwitcher').addEventListener('click', (e) => {
+                const b = e.target.closest('[data-car-view]');
+                if (b) setView(b.getAttribute('data-car-view'));
+            });
+            $('addBtn').addEventListener('click', () => openForm(null));
+            $('formCloseBtn').addEventListener('click', closeForm);
+            $('formCancelBtn').addEventListener('click', closeForm);
+            formSaveBtn.addEventListener('click', saveForm);
+            $('todayBtn').addEventListener('click', () => { dateInput.value = today(); });
+            formView.addEventListener('click', (e) => {
+                const car = e.target.closest('[data-form-car]');
+                const cat = e.target.closest('[data-form-cat]');
+                const m = e.target.closest('[data-form-method]');
+                if (car) { form.car = car.getAttribute('data-form-car'); renderFormOptions(); }
+                if (cat) { form.category = cat.getAttribute('data-form-cat'); renderFormOptions(); }
+                if (m) { const v = m.getAttribute('data-form-method'); form.method = form.method === v ? '' : v; renderFormOptions(); }
+            });
+            [amountInput, litersInput, odometerInput, titleInput].forEach((el) => el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); saveForm(); }
+            }));
+            listEl.addEventListener('click', (e) => {
+                const ed = e.target.closest('[data-edit-id]');
+                const del = e.target.closest('[data-delete-id]');
+                if (ed) {
+                    const tx = transactions.find((t) => t.id === ed.getAttribute('data-edit-id'));
+                    if (tx) openForm(tx);
+                    return;
+                }
+                if (del) {
+                    const id = del.getAttribute('data-delete-id');
+                    clearTimeout(pendingDeleteTimer);
+                    if (pendingDeleteId === id) {
+                        pendingDeleteId = null;
+                        deleteTransaction(id);
+                    } else {
+                        pendingDeleteId = id;
+                        renderList();
+                        pendingDeleteTimer = setTimeout(() => { pendingDeleteId = null; renderList(); }, 4000);
+                    }
+                }
+            });
+            categoryFilterEl.addEventListener('click', (e) => {
+                const b = e.target.closest('[data-filter]');
+                if (!b) return;
+                categoryFilter = b.getAttribute('data-filter');
+                renderFilter();
+                renderList();
+            });
+            oilSection.addEventListener('click', (e) => {
+                const ed = e.target.closest('[data-oil-edit]');
+                const sv = e.target.closest('[data-oil-save]');
+                const cn = e.target.closest('[data-oil-cancel]');
+                if (ed) { editingOil = ed.getAttribute('data-oil-edit'); renderOil(); }
+                if (cn) { editingOil = null; renderOil(); }
+                if (sv) saveOilInterval(sv.getAttribute('data-oil-save'));
+            });
+            oilSection.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && e.target.id === 'oilIntervalInput' && editingOil) { e.preventDefault(); saveOilInterval(editingOil); }
+            });
+            function saveOilInterval(car) {
+                const inp = $('oilIntervalInput');
+                const n = parseNum(inp ? inp.value : '');
+                if (n === null || isNaN(n) || n < 500 || n > 100000) { showToast('اكتب مسافة بين 500 و 100,000 كم'); return; }
+                settings.oilInterval[car] = Math.round(n);
+                saveSettings();
+                editingOil = null;
+                renderOil();
+                showToast('تم حفظ مسافة تغيير زيت ' + CARS_THE[car]);
+            }
+
+            // المسح الكامل
+            const confirmClearModal = $('confirmClearModal');
+            function closeClearModal() { confirmClearModal.classList.add('hidden'); confirmClearModal.classList.remove('flex'); }
+            clearAllBtn.addEventListener('click', () => { confirmClearModal.classList.remove('hidden'); confirmClearModal.classList.add('flex'); });
+            $('cancelClearBtn').addEventListener('click', closeClearModal);
+            confirmClearModal.addEventListener('click', (e) => { if (e.target === confirmClearModal) closeClearModal(); });
+            $('confirmClearBtn').addEventListener('click', () => {
+                transactions.forEach((t) => syncEnqueue({ kind: 'delete', id: t.id }));
+                transactions = [];
+                saveTransactions();
+                updateUI();
+                closeClearModal();
+                showToast('تم مسح السجل بالكامل');
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'Escape') return;
+                if (!confirmClearModal.classList.contains('hidden')) closeClearModal();
+                else if (!formView.classList.contains('hidden') && document.querySelectorAll('[role=dialog].flex').length === 0) closeForm();
+            });
+
+            /* ==================== النسخ الاحتياطي والاسترجاع والتصدير ==================== */
+            const restoreFileInput = $('restoreFileInput');
+            const restoreModal = $('restoreModal');
+            const restoreModalText = $('restoreModalText');
+            const BACKUP_APP_ID = 'car-expenses';
+            let pendingRestore = null;
+            let pendingRestoreSource = 'file';
+            let pendingRestoreSettings = null;
+
+            function countText(n) {
+                if (n === 1) return 'مصروف واحد';
+                if (n === 2) return 'مصروفين';
+                if (n >= 3 && n <= 10) return n + ' مصاريف';
+                return n + ' مصروف';
+            }
+            function refreshDataToolsState() {
+                const empty = transactions.length === 0;
+                document.querySelectorAll('.data-tool-btn').forEach((btn) => btn.classList.toggle('opacity-50', empty));
+            }
+            function isTouchDevice() {
+                try { return (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent); }
+                catch (e) { return false; }
+            }
+            function downloadBlob(blob, fileName) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = fileName; a.style.display = 'none';
+                document.body.appendChild(a);
+                a.click();
+                setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 4000);
+            }
+            async function shareOrDownload(blob, fileName, mimeCandidates) {
+                if (isTouchDevice() && navigator.share && navigator.canShare) {
+                    for (const mime of mimeCandidates) {
+                        try {
+                            const file = new File([blob], fileName, { type: mime });
+                            if (navigator.canShare({ files: [file] })) {
+                                await navigator.share({ files: [file], title: fileName });
+                                return 'shared';
+                            }
+                        } catch (err) {
+                            if (err && err.name === 'AbortError') return 'cancelled';
+                        }
+                    }
+                }
+                downloadBlob(blob, fileName);
+                return 'downloaded';
+            }
+            async function createBackup() {
+                if (transactions.length === 0) { showToast('لسه مفيش مصاريف تتحفظ'); return; }
+                try {
+                    const payload = { app: BACKUP_APP_ID, version: 1, createdAt: new Date().toISOString(), count: transactions.length, settings: settings, transactions: transactions };
+                    const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+                    const result = await shareOrDownload(blob, 'مصاريف-العربيات-نسخة-احتياطية-' + today() + '.json', ['application/json', 'text/plain']);
+                    if (result === 'cancelled') return;
+                    showToast(result === 'shared' ? 'تم تجهيز النسخة الاحتياطية' : 'تم حفظ النسخة الاحتياطية');
+                } catch (err) { showToast('تعذر إنشاء النسخة الاحتياطية'); }
+            }
+            function optNum(v) { const n = typeof v === 'string' ? Number(toEnglishDigits(v)) : Number(v); return (v !== null && v !== '' && isFinite(n) && n > 0) ? n : null; }
+            function sanitizeTransaction(raw) {
+                if (!raw || typeof raw !== 'object') return null;
+                const car = CAR_KEYS.indexOf(raw.car) !== -1 ? raw.car : null;
+                const category = CAT[raw.category] ? raw.category : null;
+                const amount = typeof raw.amount === 'string' ? Number(raw.amount) : raw.amount;
+                if (!car || !category || typeof amount !== 'number' || !isFinite(amount) || amount < 0) return null;
+                const id = (typeof raw.id === 'string' || typeof raw.id === 'number') && String(raw.id) ? String(raw.id) : newId();
+                return {
+                    id: id, car: car, category: category, amount: amount,
+                    title: typeof raw.title === 'string' ? raw.title : '',
+                    date: typeof raw.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.date) ? raw.date : '',
+                    method: typeof raw.method === 'string' ? raw.method : '',
+                    odometer: optNum(raw.odometer),
+                    liters: category === 'fuel' ? optNum(raw.liters) : null,
+                    fullTank: category === 'fuel' ? raw.fullTank !== false : false
+                };
+            }
+            function parseBackupText(text) {
+                let data;
+                try { data = JSON.parse(text); } catch (e) { return null; }
+                let list = null, s = null;
+                if (Array.isArray(data)) list = data;
+                else if (data && typeof data === 'object' && data.app === BACKUP_APP_ID && Array.isArray(data.transactions)) { list = data.transactions; s = data.settings || null; }
+                if (!list) return null;
+                const valid = list.map(sanitizeTransaction).filter(Boolean);
+                return valid.length ? { list: valid, settings: s } : null;
+            }
+            function sameFields(a, b) {
+                return a.car === b.car && a.category === b.category && a.amount === b.amount && a.title === b.title &&
+                    a.date === b.date && a.method === b.method && (a.odometer || null) === (b.odometer || null);
+            }
+            function openRestoreModal() { restoreModal.classList.remove('hidden'); restoreModal.classList.add('flex'); }
+            function closeRestoreModal() {
+                restoreModal.classList.add('hidden'); restoreModal.classList.remove('flex');
+                pendingRestore = null; pendingRestoreSource = 'file'; pendingRestoreSettings = null;
+            }
+            function applyRestore(mode) {
+                const incoming = pendingRestore;
+                const source = pendingRestoreSource;
+                if (!incoming) return;
+                if (pendingRestoreSettings && pendingRestoreSettings.oilInterval) {
+                    CAR_KEYS.forEach((c) => { const n = Number(pendingRestoreSettings.oilInterval[c]); if (n >= 500 && n <= 100000) settings.oilInterval[c] = Math.round(n); });
+                    saveSettings();
+                }
+                const before = transactions.slice();
+                let added = 0, skipped = 0;
+                if (mode === 'replace') {
+                    transactions = incoming.slice();
+                    added = incoming.length;
+                } else {
+                    const merged = transactions.slice();
+                    for (const tx of incoming) {
+                        if (merged.some((cur) => cur.id === tx.id || sameFields(cur, tx))) skipped++;
+                        else { merged.push(tx); added++; }
+                    }
+                    transactions = sortByDateDesc(merged);
+                }
+                saveTransactions();
+                updateUI();
+                closeRestoreModal();
+                if (source !== 'sheet') {
+                    const keepIds = new Set(transactions.map((t) => t.id));
+                    before.forEach((t) => { if (!keepIds.has(t.id)) syncEnqueue({ kind: 'delete', id: t.id }); });
+                    const beforeIds = new Set(before.map((t) => t.id));
+                    transactions.forEach((t) => { if (mode === 'replace' || !beforeIds.has(t.id)) syncEnqueue({ kind: 'upsert', tx: t }); });
+                }
+                if (mode === 'merge' && added === 0) showToast('كل المصاريف موجودة بالفعل');
+                else if (mode === 'merge' && skipped > 0) showToast('تم استرجاع ' + countText(added) + ' وتخطي ' + skipped + ' مكررة');
+                else showToast('تم استرجاع ' + countText(added));
+            }
+            async function handleRestoreFile(file) {
+                if (!file) return;
+                let text = '';
+                try { text = await file.text(); } catch (e) { showToast('تعذر قراءة هذا الملف'); return; }
+                const parsed = parseBackupText(text);
+                if (!parsed) { showToast('الملف ده مش نسخة احتياطية من مصاريف العربيات'); return; }
+                pendingRestore = parsed.list;
+                pendingRestoreSettings = parsed.settings;
+                pendingRestoreSource = 'file';
+                if (transactions.length === 0) { applyRestore('replace'); return; }
+                $('restoreModalTitle').textContent = 'استرجاع النسخة الاحتياطية';
+                restoreModalText.textContent = 'وجدنا ' + countText(parsed.list.length) + ' في النسخة دي. تحب ترجّعهم إزاي؟';
+                openRestoreModal();
+            }
+
+            let xlsxLoading = null;
+            function loadXlsxLib() {
+                if (window.XLSX) return Promise.resolve(window.XLSX);
+                if (xlsxLoading) return xlsxLoading;
+                xlsxLoading = new Promise((resolve, reject) => {
+                    const sc = document.createElement('script');
+                    sc.src = 'vendor/xlsx.mini.min.js';
+                    sc.onload = () => (window.XLSX ? resolve(window.XLSX) : reject(new Error('xlsx')));
+                    sc.onerror = () => { xlsxLoading = null; reject(new Error('xlsx')); };
+                    document.head.appendChild(sc);
+                });
+                return xlsxLoading;
+            }
+            function toExcelDate(value) {
+                if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+                const [y, m, d] = value.split('-').map(Number);
+                return Math.round(Date.UTC(y, m - 1, d) / 86400000) + 25569;
+            }
+            async function exportToExcel() {
+                if (transactions.length === 0) { showToast('لسه مفيش مصاريف تتصدّر'); return; }
+                try {
+                    const XLSX = await loadXlsxLib();
+                    const rows = sortByDateDesc(transactions);
+                    const aoa = [['التاريخ', 'العربية', 'النوع', 'المبلغ', 'الوصف', 'طريقة الدفع', 'العداد (كم)', 'اللترات']];
+                    for (const t of rows) {
+                        const serial = toExcelDate(t.date);
+                        aoa.push([serial !== null ? serial : (t.date || ''), CARS[t.car], (CAT[t.category] || CAT.other).label, t.amount, t.title || '', t.method || '',
+                            t.odometer || '', t.category === 'fuel' && t.liters ? t.liters : '']);
+                    }
+                    const ws = XLSX.utils.aoa_to_sheet(aoa);
+                    for (let r = 1; r <= rows.length; r++) {
+                        const dc = ws[XLSX.utils.encode_cell({ r: r, c: 0 })];
+                        if (dc && dc.t === 'n') dc.z = 'yyyy-mm-dd';
+                    }
+                    ws['!cols'] = [{ wch: 12 }, { wch: 8 }, { wch: 16 }, { wch: 12 }, { wch: 30 }, { wch: 14 }, { wch: 12 }, { wch: 9 }];
+                    ws['!views'] = [{ RTL: true }];
+                    // الملخص: كل نوع لكل عربية
+                    const sumAoa = [['النوع', 'لادا', 'لوجان', 'الإجمالي']];
+                    const tot = { lada: 0, logan: 0 };
+                    CATEGORIES.forEach((c) => {
+                        const l = sum(transactions.filter((t) => t.car === 'lada' && t.category === c.key));
+                        const g = sum(transactions.filter((t) => t.car === 'logan' && t.category === c.key));
+                        tot.lada += l; tot.logan += g;
+                        sumAoa.push([c.label, l, g, l + g]);
+                    });
+                    sumAoa.push(['الإجمالي', tot.lada, tot.logan, tot.lada + tot.logan]);
+                    const ws2 = XLSX.utils.aoa_to_sheet(sumAoa);
+                    ws2['!cols'] = [{ wch: 18 }, { wch: 12 }, { wch: 12 }, { wch: 12 }];
+                    ws2['!views'] = [{ RTL: true }];
+                    const wb = XLSX.utils.book_new();
+                    wb.Workbook = { Views: [{ RTL: true }] };
+                    XLSX.utils.book_append_sheet(wb, ws, 'العمليات');
+                    XLSX.utils.book_append_sheet(wb, ws2, 'الملخص');
+                    const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+                    downloadBlob(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'مصاريف-العربيات-' + today() + '.xlsx');
+                    showToast('تم تجهيز ملف إكسل');
+                } catch (err) { showToast('تعذر تجهيز ملف إكسل، حاول مرة أخرى'); }
+            }
+
+            $('backupBtn').addEventListener('click', createBackup);
+            $('exportExcelBtn').addEventListener('click', exportToExcel);
+            $('restoreBtn').addEventListener('click', () => { restoreFileInput.value = ''; restoreFileInput.click(); });
+            restoreFileInput.addEventListener('change', () => {
+                const f = restoreFileInput.files && restoreFileInput.files[0];
+                restoreFileInput.value = ''; // نفس الملف يتقبل تاني
+                handleRestoreFile(f);
+            });
+            $('restoreMergeBtn').addEventListener('click', () => applyRestore('merge'));
+            $('restoreReplaceBtn').addEventListener('click', () => applyRestore('replace'));
+            $('restoreCancelBtn').addEventListener('click', closeRestoreModal);
+            restoreModal.addEventListener('click', (e) => { if (e.target === restoreModal) closeRestoreModal(); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !restoreModal.classList.contains('hidden')) closeRestoreModal(); });
+            try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
+
+            /* ==================== المزامنة مع جوجل شيتس ==================== */
+            const SYNC_PREFIX = 'car-expenses-preview:sync_';
+            const SYNC_URL_KEY = SYNC_PREFIX + 'url';
+            const SYNC_TOKEN_KEY = SYNC_PREFIX + 'token';
+            const SYNC_SHEET_KEY = SYNC_PREFIX + 'sheet';
+            const SYNC_QUEUE_KEY = SYNC_PREFIX + 'queue';
+            const SYNC_LAST_KEY = SYNC_PREFIX + 'last';
+            // رابط الشيت الجاهز داخل التطبيق (يتحط وقت البناء): لا يفيد وحده، كل طلب يحتاج كلمة سر أو كود ربط
+            const BUILTIN_SCRIPT_URL = '';
+            const MIN_PASSWORD_LENGTH = 8;
+            const SYNC_BATCH = 100;
+            const SYNC_TIMEOUT_MS = 40000;
+            let syncUrl = '', syncToken = '', syncSheet = '';
+            let syncHasPassword = null;
+            let syncQueue = [];
+            let syncBusy = false;
+            let syncState = 'idle';
+            let syncAuthFailed = false;
+            let syncDisconnectArmed = false;
+
+            const syncOpenBtn = $('syncOpenBtn');
+            const syncStatusEl = $('syncStatus');
+            const syncDotEl = $('syncDot');
+            const syncStatusTextEl = $('syncStatusText');
+            const syncModal = $('syncModal');
+            const syncSetupView = $('syncSetupView');
+            const syncActiveView = $('syncActiveView');
+            const syncSetupButtons = $('syncSetupButtons');
+            const syncActiveButtons = $('syncActiveButtons');
+            const syncUrlInput = $('syncUrlInput');
+            const syncTokenInput = $('syncTokenInput');
+            const syncSheetInput = $('syncSheetInput');
+            const syncNotReadyNote = $('syncNotReadyNote');
+            const syncPasswordLoginBox = $('syncPasswordLoginBox');
+            const syncLoginPasswordInput = $('syncLoginPasswordInput');
+            const syncLoginError = $('syncLoginError');
+            const syncLoginBtn = $('syncLoginBtn');
+            const syncManualBox = $('syncManualBox');
+            const syncPasswordBox = $('syncPasswordBox');
+            const syncPasswordSummary = $('syncPasswordSummary');
+            const syncPasswordHint = $('syncPasswordHint');
+            const syncNewPasswordInput = $('syncNewPasswordInput');
+            const syncNewPasswordInput2 = $('syncNewPasswordInput2');
+            const syncPasswordMsg = $('syncPasswordMsg');
+            const syncPasswordSaveBtn = $('syncPasswordSaveBtn');
+            const openSheetBtn = $('openSheetBtn');
+            const openSheetModalBtn = $('openSheetModalBtn');
+            const syncSetupError = $('syncSetupError');
+            const syncActiveError = $('syncActiveError');
+            const syncActiveInfo = $('syncActiveInfo');
+            const syncSaveBtn = $('syncSaveBtn');
+            const syncRestoreBtn = $('syncRestoreBtn');
+            const syncNowBtn = $('syncNowBtn');
+            const syncDisconnectBtn = $('syncDisconnectBtn');
+
+            function syncConfigured() { return !!(syncUrl && syncToken); }
+            function validSheetUrl(value) {
+                try {
+                    const u = new URL(value);
+                    return u.protocol === 'https:' && u.hostname === 'docs.google.com' && /^\/spreadsheets\/d\/[A-Za-z0-9_-]+/.test(u.pathname);
+                } catch (e) { return false; }
+            }
+            function refreshOpenSheetUi() {
+                const show = !!(syncConfigured() && validSheetUrl(syncSheet));
+                [openSheetBtn, openSheetModalBtn].forEach((el) => {
+                    if (show) {
+                        el.setAttribute('href', syncSheet); el.setAttribute('target', '_blank'); el.setAttribute('rel', 'noopener noreferrer');
+                        el.classList.remove('hidden');
+                    } else { el.removeAttribute('href'); el.classList.add('hidden'); }
+                });
+            }
+            function loadSyncConfig() {
+                try {
+                    syncUrl = localStorage.getItem(SYNC_URL_KEY) || '';
+                    syncToken = localStorage.getItem(SYNC_TOKEN_KEY) || '';
+                    const storedSheet = localStorage.getItem(SYNC_SHEET_KEY) || '';
+                    syncSheet = validSheetUrl(storedSheet) ? storedSheet : '';
+                    const q = JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY) || '[]');
+                    syncQueue = Array.isArray(q) ? q : [];
+                } catch (e) { syncQueue = []; }
+                refreshOpenSheetUi();
+            }
+            function persistSyncQueue() { try { localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(syncQueue)); } catch (e) {} }
+            function forSheet(t) {
+                return { id: t.id, car: t.car, category: t.category, amount: t.amount, title: t.title || '', date: t.date || '', method: t.method || '',
+                    odometer: t.odometer || null, liters: t.category === 'fuel' ? (t.liters || null) : null, fullTank: t.category === 'fuel' ? t.fullTank !== false : false };
+            }
+            function opId(op) { return op.kind === 'upsert' ? op.tx.id : op.id; }
+            function syncEnqueue(op) {
+                if (!syncConfigured()) return;
+                const id = opId(op);
+                syncQueue = syncQueue.filter((o) => opId(o) !== id);
+                syncQueue.push(op.kind === 'upsert' ? { kind: 'upsert', tx: forSheet(op.tx) } : { kind: 'delete', id: id });
+                persistSyncQueue();
+                syncFlush();
+            }
+            function setSyncState(state) {
+                syncState = state;
+                refreshOpenSheetUi();
+                if (!syncConfigured()) { syncStatusEl.classList.add('hidden'); syncStatusEl.classList.remove('flex'); return; }
+                const pending = syncQueue.length;
+                const map = {
+                    saved: ['bg-emerald-500', 'text-slate-500', 'تم الحفظ في الشيت'],
+                    sending: ['bg-amber-400', 'text-slate-500', 'جاري الحفظ في الشيت…'],
+                    offline: ['bg-amber-400', 'text-amber-700', 'في انتظار النت' + (pending ? ' (' + pending + ')' : '')],
+                    error: ['bg-amber-400', 'text-amber-700', 'تعذر الحفظ في الشيت، سنحاول لاحقاً'],
+                    auth: ['bg-rose-500', 'text-rose-600', 'الربط محتاج يتجدد، اضغط هنا']
+                };
+                const m = map[state] || map.saved;
+                syncDotEl.className = 'w-1.5 h-1.5 rounded-full ' + m[0];
+                syncStatusEl.className = 'flex items-center gap-1.5 text-[11px] font-semibold ' + m[1];
+                syncStatusTextEl.textContent = m[2];
+                refreshSyncActiveInfo();
+            }
+            function refreshSyncActiveInfo() {
+                if (!syncConfigured()) return;
+                let last = '';
+                try { last = localStorage.getItem(SYNC_LAST_KEY) || ''; } catch (e) {}
+                const parts = [];
+                if (syncQueue.length > 0) parts.push('بانتظار الحفظ: ' + countText(syncQueue.length));
+                if (last) {
+                    try { parts.push('آخر حفظ: ' + new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(last))); } catch (e) {}
+                }
+                syncActiveInfo.textContent = parts.join(' • ');
+            }
+            async function syncRequest(payload, url, token) {
+                const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+                const timer = controller ? setTimeout(() => controller.abort(), SYNC_TIMEOUT_MS) : null;
+                let res;
+                try {
+                    res = await fetch(url || syncUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(Object.assign({ token: token || syncToken }, payload)),
+                        redirect: 'follow', cache: 'no-store', credentials: 'omit',
+                        signal: controller ? controller.signal : undefined
+                    });
+                } catch (e) {
+                    throw Object.assign(new Error('network'), { code: 'network' });
+                } finally { if (timer) clearTimeout(timer); }
+                let data = null;
+                try { data = await res.json(); } catch (e) { throw Object.assign(new Error('bad_response'), { code: 'bad_response' }); }
+                if (!data || data.ok !== true) {
+                    const known = ['bad_token', 'bad_login', 'locked', 'weak_password', 'unknown_action'];
+                    const code = data && known.indexOf(data.error) !== -1 ? data.error : 'server';
+                    throw Object.assign(new Error(code), { code: code, data: data });
+                }
+                return data;
+            }
+            async function syncFlush() {
+                if (!syncConfigured() || syncBusy) return;
+                if (syncQueue.length === 0) { setSyncState(syncAuthFailed ? 'auth' : 'saved'); return; }
+                if (syncAuthFailed) { setSyncState('auth'); return; }
+                if (navigator.onLine === false) { setSyncState('offline'); return; }
+                syncBusy = true;
+                setSyncState('sending');
+                try {
+                    while (syncQueue.length > 0) {
+                        const batch = syncQueue.slice(0, SYNC_BATCH);
+                        await syncRequest({
+                            action: 'sync',
+                            upserts: batch.filter((o) => o.kind === 'upsert').map((o) => o.tx),
+                            deletes: batch.filter((o) => o.kind === 'delete').map((o) => o.id)
+                        });
+                        syncQueue = syncQueue.filter((o) => batch.indexOf(o) === -1);
+                        persistSyncQueue();
+                    }
+                    try { localStorage.setItem(SYNC_LAST_KEY, new Date().toISOString()); } catch (e) {}
+                    setSyncState('saved');
+                } catch (err) {
+                    if (err.code === 'bad_token') { syncAuthFailed = true; setSyncState('auth'); }
+                    else if (err.code === 'network') setSyncState(navigator.onLine === false ? 'offline' : 'error');
+                    else setSyncState('error');
+                } finally { syncBusy = false; }
+                if (syncQueue.length > 0 && syncState === 'saved') syncFlush();
+            }
+            function syncErrorMessage(err) {
+                if (err.code === 'bad_token') return 'كود الربط غير صحيح. انسخه مرة أخرى كما هو.';
+                if (err.code === 'bad_response') return 'الرابط لا يرد كما هو متوقع. تأكد أن الرابط منسوخ كاملاً.';
+                if (err.code === 'network') return 'تعذر الوصول للشيت. تأكد من اتصال النت.';
+                return 'حدث خطأ أثناء الاتصال بالشيت، حاول مرة أخرى.';
+            }
+            function validSyncUrl(value) {
+                try {
+                    const u = new URL(value);
+                    if (u.protocol === 'https:' && u.hostname === 'script.google.com' && /\/exec\/?$/.test(u.pathname)) return true;
+                    if (u.protocol === 'http:' && (u.hostname === 'localhost' || u.hostname === '127.0.0.1')) return true;
+                } catch (e) {}
+                return false;
+            }
+            function builtinScriptUrl() { return validSyncUrl(BUILTIN_SCRIPT_URL) ? BUILTIN_SCRIPT_URL : ''; }
+            function renderSyncModal() {
+                const on = syncConfigured();
+                syncSetupView.classList.toggle('hidden', on);
+                syncSetupButtons.classList.toggle('hidden', on);
+                syncActiveView.classList.toggle('hidden', !on);
+                syncActiveButtons.classList.toggle('hidden', !on);
+                syncSetupError.classList.add('hidden');
+                syncActiveError.classList.add('hidden');
+                syncDisconnectArmed = false;
+                syncDisconnectBtn.textContent = 'فصل المزامنة';
+                renderSetupMode();
+                renderPasswordBox();
+                if (on) refreshSyncActiveInfo();
+            }
+            // قبل الربط: كلمة السر أولاً، والباركود/الرابط والكود في قسم مطوي. لو الشيت لسه مش جاهز: رسالة هادية
+            function renderSetupMode() {
+                const has = !!builtinScriptUrl();
+                syncPasswordLoginBox.classList.toggle('hidden', !has);
+                syncNotReadyNote.classList.toggle('hidden', has);
+                syncLoginError.classList.add('hidden');
+                updateSetupButtons();
+            }
+            function updateSetupButtons() { syncSaveBtn.classList.toggle('hidden', !syncManualBox.open); }
+            function renderPasswordBox() {
+                syncPasswordMsg.classList.add('hidden');
+                if (syncHasPassword === true) {
+                    syncPasswordSummary.textContent = 'كلمة سر الربط (محفوظة)';
+                    syncPasswordHint.textContent = 'كلمة السر محفوظة. لو عايز تغيّرها اكتب الجديدة مرتين.';
+                    syncPasswordSaveBtn.textContent = 'تغيير كلمة السر';
+                } else {
+                    syncPasswordSummary.textContent = 'كلمة سر الربط';
+                    syncPasswordHint.textContent = 'اختر كلمة سر تربط بها أي موبايل جديد من غير باركود. اكتبها مرتين.';
+                    syncPasswordSaveBtn.textContent = 'حفظ كلمة السر';
+                }
+            }
+            async function refreshPasswordState() {
+                if (!syncConfigured() || syncAuthFailed) return;
+                try {
+                    const d = await syncRequest({ action: 'ping' });
+                    syncHasPassword = d.hasPassword === true ? true : (d.hasPassword === false ? false : null);
+                } catch (e) { return; }
+                if (syncConfigured()) renderPasswordBox();
+            }
+            function waitText(minutes) { const m = Math.max(1, Number(minutes) || 60); return m >= 60 ? Math.ceil(m / 60) + ' ساعة' : m + ' دقيقة'; }
+            function loginErrorMessage(err) {
+                const data = err.data || {};
+                if (err.code === 'bad_login') {
+                    const left = Number(data.attemptsLeft);
+                    return 'كلمة السر غير صحيحة.' + (left > 0 ? ' باقي ' + left + (left <= 2 ? ' محاولة.' : ' محاولات.') : '');
+                }
+                if (err.code === 'locked') return 'تم إيقاف المحاولة مؤقتاً. جرّب بعد ' + waitText(data.retryMinutes) + '، أو اربط بالباركود.';
+                if (err.code === 'bad_token' || err.code === 'unknown_action') return 'الربط بكلمة السر لسه مش متاح. اربط بالباركود مؤقتاً.';
+                return syncErrorMessage(err);
+            }
+            async function loginWithPassword() {
+                const url = builtinScriptUrl();
+                const pw = syncLoginPasswordInput.value.trim();
+                syncLoginError.classList.add('hidden');
+                if (!url) return;
+                if (!pw) { syncLoginError.textContent = 'اكتب كلمة السر أولاً.'; syncLoginError.classList.remove('hidden'); return; }
+                syncLoginBtn.disabled = true;
+                syncLoginBtn.textContent = 'جاري الربط…';
+                try {
+                    const data = await syncRequest({ action: 'login', password: pw }, url, '');
+                    syncLoginPasswordInput.value = '';
+                    if (typeof data.token !== 'string' || !data.token) throw Object.assign(new Error('server'), { code: 'server' });
+                    const result = await applySyncCredentials(url, data.token, { silent: true, successToast: 'تم الربط بنجاح', sheet: typeof data.sheet === 'string' ? data.sheet : '' });
+                    if (!result.ok) { syncLoginError.textContent = syncErrorMessage(result.error || {}); syncLoginError.classList.remove('hidden'); return; }
+                    syncHasPassword = true;
+                    await restoreFromSheet({ afterLogin: true });
+                } catch (err) {
+                    syncLoginError.textContent = loginErrorMessage(err);
+                    syncLoginError.classList.remove('hidden');
+                } finally {
+                    syncLoginBtn.disabled = false;
+                    syncLoginBtn.textContent = 'اربط بكلمة السر';
+                }
+            }
+            async function saveSyncPassword() {
+                const a = syncNewPasswordInput.value.trim();
+                const b = syncNewPasswordInput2.value.trim();
+                const say = (text, ok) => { syncPasswordMsg.textContent = text; syncPasswordMsg.className = 'text-xs font-bold mt-2 ' + (ok ? 'text-emerald-600' : 'text-rose-600'); };
+                if (!a || !b) return say('اكتب كلمة السر مرتين.', false);
+                if (a !== b) return say('كلمتا السر غير متطابقتين.', false);
+                if (Array.from(a).length < MIN_PASSWORD_LENGTH) return say('كلمة السر لازم تكون ' + MIN_PASSWORD_LENGTH + ' حروف أو أرقام على الأقل.', false);
+                syncPasswordSaveBtn.disabled = true;
+                syncPasswordSaveBtn.textContent = 'جاري الحفظ…';
+                try {
+                    await syncRequest({ action: 'setPassword', password: a });
+                    syncNewPasswordInput.value = ''; syncNewPasswordInput2.value = '';
+                    syncHasPassword = true;
+                    renderPasswordBox();
+                    say('تم حفظ كلمة السر. استخدمها لربط أي موبايل جديد.', true);
+                    showToast('تم حفظ كلمة السر');
+                } catch (err) {
+                    if (err.code === 'weak_password') say('كلمة السر سهلة التخمين. اختر كلمة أطول أو أصعب.', false);
+                    else if (err.code === 'bad_token') { syncAuthFailed = true; setSyncState('auth'); say('الربط محتاج يتجدد. اربط من جديد الأول.', false); }
+                    else say(syncErrorMessage(err), false);
+                } finally {
+                    syncPasswordSaveBtn.disabled = false;
+                    syncPasswordSaveBtn.textContent = syncHasPassword === true ? 'تغيير كلمة السر' : 'حفظ كلمة السر';
+                }
+            }
+            function openSyncModal() {
+                if (syncConfigured() && syncAuthFailed) {
+                    syncUrlInput.value = syncUrl;
+                    syncTokenInput.value = '';
+                    syncSheetInput.value = validSheetUrl(syncSheet) ? syncSheet : '';
+                    renderSetupMode();
+                    syncSetupView.classList.remove('hidden');
+                    syncSetupButtons.classList.remove('hidden');
+                    syncActiveView.classList.add('hidden');
+                    syncActiveButtons.classList.add('hidden');
+                    syncSetupError.classList.add('hidden');
+                } else {
+                    renderSyncModal();
+                    if (!syncConfigured()) { syncUrlInput.value = ''; syncTokenInput.value = ''; syncSheetInput.value = ''; }
+                }
+                syncLoginPasswordInput.value = '';
+                syncNewPasswordInput.value = '';
+                syncNewPasswordInput2.value = '';
+                syncPasswordBox.open = false;
+                syncManualBox.open = false;
+                updateSetupButtons();
+                syncModal.classList.remove('hidden');
+                syncModal.classList.add('flex');
+                refreshPasswordState();
+            }
+            function closeSyncModal() { syncModal.classList.add('hidden'); syncModal.classList.remove('flex'); }
+            function clearSyncHashFromAddress() {
+                try { if (location.hash && location.hash.indexOf('#sync=') === 0) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+            }
+            function decodeSyncPayload(raw) {
+                if (!raw) return null;
+                try {
+                    let b64 = String(raw).replace(/-/g, '+').replace(/_/g, '/');
+                    while (b64.length % 4) b64 += '=';
+                    const data = JSON.parse(decodeURIComponent(escape(atob(b64))));
+                    const url = data && typeof data.u === 'string' ? data.u.trim() : '';
+                    const token = data && typeof data.t === 'string' ? data.t.trim() : '';
+                    const sheet = data && typeof data.s === 'string' ? data.s.trim() : '';
+                    if (!url || !token) return null;
+                    return { url: url, token: token, sheet: sheet };
+                } catch (e) { return null; }
+            }
+            async function applySyncCredentials(url, token, opts) {
+                opts = opts || {};
+                const silent = !!opts.silent;
+                const successToast = opts.successToast || (syncConfigured() ? 'تم تحديث الربط' : 'تم ربط الشيت');
+                const fail = (code, err) => { const e = err || Object.assign(new Error(code), { code: code }); if (!silent) throw e; return { ok: false, error: e }; };
+                if (!url || !token) return fail('missing');
+                if (!validSyncUrl(url)) return fail('bad_url');
+                try { await syncRequest({ action: 'ping' }, url, token); } catch (err) { return fail(err.code, err); }
+                syncUrl = url;
+                syncToken = token;
+                if (opts.sheet != null && String(opts.sheet).trim() && validSheetUrl(String(opts.sheet).trim())) syncSheet = String(opts.sheet).trim();
+                syncAuthFailed = false;
+                try {
+                    localStorage.setItem(SYNC_URL_KEY, syncUrl);
+                    localStorage.setItem(SYNC_TOKEN_KEY, syncToken);
+                    if (syncSheet && validSheetUrl(syncSheet)) localStorage.setItem(SYNC_SHEET_KEY, syncSheet);
+                    else { localStorage.removeItem(SYNC_SHEET_KEY); syncSheet = ''; }
+                } catch (e) {}
+                syncQueue = transactions.map((t) => ({ kind: 'upsert', tx: forSheet(t) }));
+                persistSyncQueue();
+                closeSyncModal();
+                showToast(successToast);
+                setSyncState('sending');
+                syncFlush();
+                return { ok: true };
+            }
+            async function connectSync() {
+                const url = syncUrlInput.value.trim();
+                const token = syncTokenInput.value.trim();
+                const sheet = syncSheetInput.value.trim();
+                syncSetupError.classList.add('hidden');
+                if (!url || !token) { syncSetupError.textContent = 'اكتب رابط الشيت وكود الربط أولاً.'; syncSetupError.classList.remove('hidden'); return; }
+                if (!validSyncUrl(url)) { syncSetupError.textContent = 'رابط الشيت غير صحيح. انسخه كما هو.'; syncSetupError.classList.remove('hidden'); return; }
+                syncSaveBtn.disabled = true;
+                syncSaveBtn.textContent = 'جاري الاتصال…';
+                try { await applySyncCredentials(url, token, { silent: false, sheet: sheet }); }
+                catch (err) { syncSetupError.textContent = syncErrorMessage(err); syncSetupError.classList.remove('hidden'); }
+                syncSaveBtn.disabled = false;
+                syncSaveBtn.textContent = 'حفظ وبدء المزامنة';
+            }
+            // فتح التطبيق برابط #sync=... (الباركود) يربط الشيت مرة واحدة ويمسح الرابط من العنوان
+            async function consumeSyncHash() {
+                let raw = '';
+                try {
+                    const h = location.hash || '';
+                    if (h.indexOf('#sync=') !== 0) return false;
+                    raw = h.slice('#sync='.length);
+                } catch (e) { return false; }
+                clearSyncHashFromAddress();
+                const payload = decodeSyncPayload(raw);
+                if (!payload) { showToast('رابط الربط غير صالح'); return true; }
+                const result = await applySyncCredentials(payload.url, payload.token, { silent: true, successToast: 'تم ربط التطبيق بالشيت', sheet: payload.sheet || '' });
+                if (!result.ok) {
+                    const err = result.error || {};
+                    showToast(err.code === 'bad_url' ? 'رابط الربط غير صالح' : syncErrorMessage(err));
+                }
+                return true;
+            }
+            async function restoreFromSheet(opts) {
+                opts = opts || {};
+                const afterLogin = !!opts.afterLogin;
+                syncActiveError.classList.add('hidden');
+                syncRestoreBtn.disabled = true;
+                const oldText = syncRestoreBtn.textContent;
+                syncRestoreBtn.textContent = 'جاري التحميل…';
+                let data;
+                try {
+                    data = await syncRequest({ action: 'list' });
+                } catch (err) {
+                    if (afterLogin) showToast('تم الربط، لكن تعذر تحميل المصاريف. جرّب «استرجاع من الشيت» بعد شوية');
+                    else { syncActiveError.textContent = syncErrorMessage(err); syncActiveError.classList.remove('hidden'); }
+                    if (err.code === 'bad_token') { syncAuthFailed = true; setSyncState('auth'); }
+                    return;
+                } finally {
+                    syncRestoreBtn.disabled = false;
+                    syncRestoreBtn.textContent = oldText;
+                }
+                const valid = (Array.isArray(data.transactions) ? data.transactions : []).map(sanitizeTransaction).filter(Boolean);
+                if (valid.length === 0) {
+                    if (afterLogin) showToast('تم الربط. لسه مفيش مصاريف في الشيت');
+                    else { syncActiveError.textContent = 'لسه مفيش مصاريف في الشيت.'; syncActiveError.classList.remove('hidden'); }
+                    return;
+                }
+                closeSyncModal();
+                pendingRestore = valid;
+                pendingRestoreSettings = null;
+                pendingRestoreSource = 'sheet';
+                if (transactions.length === 0) { applyRestore('replace'); return; }
+                $('restoreModalTitle').textContent = 'استرجاع من الشيت';
+                restoreModalText.textContent = 'وجدنا ' + countText(valid.length) + ' في الشيت. تحب ترجّعهم إزاي؟';
+                openRestoreModal();
+            }
+            function disconnectSync() {
+                if (!syncDisconnectArmed) { syncDisconnectArmed = true; syncDisconnectBtn.textContent = 'تأكيد فصل المزامنة؟'; return; }
+                syncUrl = ''; syncToken = ''; syncSheet = ''; syncQueue = []; syncAuthFailed = false;
+                try { [SYNC_URL_KEY, SYNC_TOKEN_KEY, SYNC_SHEET_KEY, SYNC_QUEUE_KEY, SYNC_LAST_KEY].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
+                setSyncState('idle');
+                closeSyncModal();
+                showToast('تم فصل المزامنة. مصاريفك باقية على الموبايل');
+            }
+
+            syncOpenBtn.addEventListener('click', openSyncModal);
+            syncStatusEl.addEventListener('click', () => { if (syncState === 'auth') openSyncModal(); });
+            syncSaveBtn.addEventListener('click', connectSync);
+            syncLoginBtn.addEventListener('click', loginWithPassword);
+            syncLoginPasswordInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); loginWithPassword(); } });
+            syncManualBox.addEventListener('toggle', updateSetupButtons);
+            syncPasswordSaveBtn.addEventListener('click', saveSyncPassword);
+            $('syncCancelBtn').addEventListener('click', closeSyncModal);
+            $('syncCloseBtn').addEventListener('click', closeSyncModal);
+            syncRestoreBtn.addEventListener('click', () => restoreFromSheet());
+            syncNowBtn.addEventListener('click', () => {
+                syncAuthFailed = false;
+                if (syncQueue.length === 0) { showToast('كل المصاريف محفوظة في الشيت'); return; }
+                syncFlush();
+                closeSyncModal();
+            });
+            syncDisconnectBtn.addEventListener('click', disconnectSync);
+            syncModal.addEventListener('click', (e) => { if (e.target === syncModal) closeSyncModal(); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !syncModal.classList.contains('hidden')) closeSyncModal(); });
+
+            window.addEventListener('online', () => syncFlush());
+            document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncFlush(); });
+            window.addEventListener('offline', () => { if (syncConfigured()) setSyncState('offline'); });
+            setInterval(() => { syncFlush(); }, 60000);
+
+            // تشغيل التطبيق
+            loadAll();
+            loadSyncConfig();
+            updateUI();
+            window.addEventListener('hashchange', () => { consumeSyncHash(); });
+            (async function startSync() {
+                const fromHash = await consumeSyncHash();
+                if (fromHash) return;
+                setSyncState(syncQueue.length > 0 ? (navigator.onLine === false ? 'offline' : 'sending') : 'saved');
+                syncFlush();
+            })();
+        })();
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+
+        (function () {
+            const installBtn = document.getElementById('installAppBtn');
+            const iosHint = document.getElementById('iosInstallHint');
+            const iosHintDismiss = document.getElementById('iosInstallHintDismiss');
+            const IOS_HINT_KEY = 'car-expenses-preview:ios_hint_hidden';
+            let deferredPrompt = null;
+            function isStandalone() { return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }
+            function isIosDevice() {
+                const ua = window.navigator.userAgent || '';
+                return /iPad|iPhone|iPod/.test(ua) || (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
+            }
+            function hideInstallUi() { installBtn.classList.add('hidden'); iosHint.classList.add('hidden'); }
+            if (isStandalone()) { hideInstallUi(); return; }
+            window.addEventListener('beforeinstallprompt', (event) => {
+                event.preventDefault();
+                deferredPrompt = event;
+                installBtn.classList.remove('hidden');
+                iosHint.classList.add('hidden');
+            });
+            installBtn.addEventListener('click', async () => {
+                if (!deferredPrompt) return;
+                deferredPrompt.prompt();
+                try { await deferredPrompt.userChoice; } catch (e) {}
+                deferredPrompt = null;
+                installBtn.classList.add('hidden');
+            });
+            window.addEventListener('appinstalled', () => { deferredPrompt = null; hideInstallUi(); });
+            if (isIosDevice()) {
+                let hidden = false;
+                try { hidden = localStorage.getItem(IOS_HINT_KEY) === '1'; } catch (e) {}
+                if (!hidden) iosHint.classList.remove('hidden');
+                iosHintDismiss.addEventListener('click', () => {
+                    iosHint.classList.add('hidden');
+                    try { localStorage.setItem(IOS_HINT_KEY, '1'); } catch (e) {}
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
