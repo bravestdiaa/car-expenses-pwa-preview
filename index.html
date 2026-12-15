@@ -480,12 +480,12 @@
 
     <script>
         (function () {
-            const STORAGE_KEY = 'car-expenses-preview:v1';
-            const SETTINGS_KEY = 'car-expenses-preview:settings_v1';
-            const VIEW_KEY = 'car-expenses-preview:view';
-            const TOMB_KEY = 'car-expenses-preview:tombs';
-            const TRASH_KEY = 'car-expenses-preview:trash';
-            const CLOCK_KEY = 'car-expenses-preview:clock';
+            const STORAGE_KEY = 'car-expenses-preview4:v1';
+            const SETTINGS_KEY = 'car-expenses-preview4:settings_v1';
+            const VIEW_KEY = 'car-expenses-preview4:view';
+            const TOMB_KEY = 'car-expenses-preview4:tombs';
+            const TRASH_KEY = 'car-expenses-preview4:trash';
+            const CLOCK_KEY = 'car-expenses-preview4:clock';
             const CARS = { lada: 'لادا', logan: 'لوجان' };
             const CARS_THE = { lada: 'اللادا', logan: 'اللوجان' };
             const CAR_KEYS = ['lada', 'logan'];
@@ -1347,7 +1347,7 @@
             try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
 
             /* ==================== المزامنة مع جوجل شيتس ==================== */
-            const SYNC_PREFIX = 'car-expenses-preview:sync_';
+            const SYNC_PREFIX = 'car-expenses-preview4:sync_';
             const SYNC_URL_KEY = SYNC_PREFIX + 'url';
             const SYNC_TOKEN_KEY = SYNC_PREFIX + 'token';
             const SYNC_SHEET_KEY = SYNC_PREFIX + 'sheet';
@@ -1960,7 +1960,7 @@
             const installBtn = document.getElementById('installAppBtn');
             const iosHint = document.getElementById('iosInstallHint');
             const iosHintDismiss = document.getElementById('iosInstallHintDismiss');
-            const IOS_HINT_KEY = 'car-expenses-preview:ios_hint_hidden';
+            const IOS_HINT_KEY = 'car-expenses-preview4:ios_hint_hidden';
             let deferredPrompt = null;
             function isStandalone() { return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }
             function isIosDevice() {
